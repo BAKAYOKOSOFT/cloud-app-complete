@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cloud App</title>
+<style>
+body {
+font-family: Arial;
+max-width: 800px;
+margin: 50px auto;
+text-align: center;
+}
+.status {
+padding: 20px;
+border-radius: 10px;
+margin: 20px 0;
+}
+.connected { background: #d4edda; color: #155724; }
+.error { background: #f8d7da; color: #721c24; }
+</style>
+</head>
+<body>
+<h1>🐳 Application Cloud avec Docker</h1>
+<div class="status {{ 'connected' if status == 'Connected' else 'error' }}">
+<h2>Statut: {{ status }}</h2>
+{% if db_version %}
+<p>PostgreSQL: {{ db_version }}</p>
+{% endif %}
+{% if error %}
+<p>Erreur: {{ error }}</p>
+{% endif %}
+</div>
+</body>
+</html>
